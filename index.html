@@ -126,4 +126,14 @@
 <script src="script.js" defer></script>
 <script src="stories.js" defer></script>
 </body>
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(function(error) {
+        console.log("Erreur :", error);
+      });
+  });
+}
+ </script>
 </html>
